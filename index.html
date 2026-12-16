@@ -210,6 +210,60 @@
       font-family: inherit;
     }
 
+    .episodes { margin-top: 0.8rem; }
+
+    .episodes summary {
+      list-style: none;
+      text-align: center;
+      background: #262633;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.6rem 0.9rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .episodes summary::-webkit-details-marker { display: none; }
+    .episodes summary:hover { background: #333344; }
+    .episodes[open] summary { border-color: var(--accent); color: var(--accent-hover); }
+
+    .episode-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+      margin: 0.6rem 0 0;
+    }
+
+    .episode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+      gap: 0.45rem;
+      margin-top: 0.7rem;
+    }
+
+    .ep-btn {
+      text-align: center;
+      text-decoration: none;
+      padding: 0.45rem 0.2rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: var(--accent);
+      color: #1a1405;
+    }
+
+    .ep-btn:hover { background: var(--accent-hover); }
+
+    .ep-btn.disabled {
+      background: #262633;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      cursor: not-allowed;
+      font-family: inherit;
+    }
+
     .card-cover {
       height: 160px;
       display: flex;
@@ -337,7 +391,7 @@
         frissitve: "2026. december 15.",
         feliratLink: "downloads/Digimon_Beatbreak_01-49_magyar_felirat.zip",
         forrasLink: "", // Az eredeti videó forráslinkje; amíg üres, a gomb „hamarosan” állapotú
-        videoLink: "" // Később ide kerül a Videa-link; amíg üres, a gomb „fejlesztés alatt” állapotú
+        videoLinkek: [] // Részenkénti Videa-linkek sorrendben: ["1. rész linkje", "2. rész linkje", ...]; ami hiányzik, az „hamarosan” állapotú
       },
       {
         cim: "ARK: The Animated Series",
@@ -351,7 +405,7 @@
         frissitve: "2026. december 16.",
         feliratLink: "downloads/ARK_The_Animated_Series_S01E01-E06_magyar_felirat.zip",
         forrasLink: "", // Az eredeti videó forráslinkje; amíg üres, a gomb „hamarosan” állapotú
-        videoLink: "" // Később ide kerül a Videa-link; amíg üres, a gomb „fejlesztés alatt” állapotú
+        videoLinkek: [] // Részenkénti Videa-linkek sorrendben: ["1. rész linkje", "2. rész linkje", ...]; ami hiányzik, az „hamarosan” állapotú
       }
     ];
 
@@ -372,6 +426,19 @@
         const szazalek = Math.round((anime.keszReszek / anime.osszesResz) * 100);
         const cimkeSzoveg = anime.statusz === 'befejezett' ? 'Befejezett' : 'Folyamatban';
         const cimkeOsztaly = anime.statusz === 'befejezett' ? 'done' : 'wip';
+
+        const videoLinkek = anime.videoLinkek || [];
+        const elerhetoReszek = videoLinkek.filter(link => link).length;
+        let reszGombok = '';
+        for (let i = 1; i <= anime.osszesResz; i++) {
+          const link = videoLinkek[i - 1];
+          reszGombok += link
+            ? `<a href="${link}" target="_blank" rel="noopener" class="ep-btn" title="${i}. rész online">${i}.</a>`
+            : `<button type="button" class="ep-btn disabled" disabled title="${i}. rész – hamarosan">${i}.</button>`;
+        }
+        const onlineCim = elerhetoReszek > 0
+          ? `Online videó – válassz részt (${elerhetoReszek}/${anime.osszesResz})`
+          : 'Online videó – részek (fejlesztés alatt)';
 
         lista.innerHTML += `
           <article class="card">
@@ -395,10 +462,14 @@
                 ${anime.forrasLink
                   ? `<a href="${anime.forrasLink}" target="_blank" rel="noopener" class="btn btn-secondary">Eredeti videó forrása</a>`
                   : '<button type="button" class="btn btn-disabled" disabled title="Az eredeti videó forráslinkje később érkezik">Eredeti videó – hamarosan</button>'}
-                ${anime.videoLink
-                  ? `<a href="${anime.videoLink}" target="_blank" rel="noopener" class="btn btn-secondary">Online videó</a>`
-                  : '<button type="button" class="btn btn-disabled" disabled title="Az online videós nézés később érkezik">Online videó – fejlesztés alatt</button>'}
               </div>
+              <details class="episodes">
+                <summary>${onlineCim}</summary>
+                <div class="episode-grid">${reszGombok}</div>
+                <p class="episode-note">${elerhetoReszek > 0
+                  ? 'A sárga számokra kattintva nyílik az adott rész online.'
+                  : 'A részek online nézése később érkezik, a linkek feltöltés alatt vannak.'}</p>
+              </details>
             </div>
           </article>
         `;
