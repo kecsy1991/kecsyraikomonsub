@@ -346,7 +346,7 @@
 
     .anim-stage {
       position: relative;
-      height: 240px;
+      aspect-ratio: 1 / 1;
       border-radius: 10px;
       overflow: hidden;
       background: radial-gradient(300px 200px at 50% 30%, #2a2110, #101016 70%);
@@ -362,21 +362,24 @@
       justify-content: center;
       gap: 0.5rem;
       opacity: 0;
-      animation: animCycle 12s infinite;
+      animation: animCycle 25s infinite;
       text-align: center;
-      padding: 1rem;
+      padding: 0;
     }
 
     .anim-slide .big { font-size: 4rem; line-height: 1; }
     .anim-slide span { color: var(--muted); font-size: 0.9rem; }
-    .anim-slide:nth-child(2) { animation-delay: 4s; }
-    .anim-slide:nth-child(3) { animation-delay: 8s; }
+    .anim-slide:nth-child(2) { animation-delay: 5s; }
+    .anim-slide:nth-child(3) { animation-delay: 10s; }
+    .anim-slide:nth-child(4) { animation-delay: 15s; }
+    .anim-slide:nth-child(5) { animation-delay: 20s; }
+    .anim-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     @keyframes animCycle {
-      0% { opacity: 0; transform: scale(0.97); }
-      6% { opacity: 1; transform: scale(1); }
-      30% { opacity: 1; }
-      38%, 100% { opacity: 0; }
+      0% { opacity: 0; }
+      3% { opacity: 1; }
+      18% { opacity: 1; }
+      22%, 100% { opacity: 0; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -436,9 +439,11 @@
       <section class="side-box">
         <h2>Raikomon ⚡</h2>
         <div class="anim-stage" aria-label="Raikomon animációk helye">
-          <div class="anim-slide"><div class="big">⚡</div><span>Raikomon animáció hamarosan</span></div>
-          <div class="anim-slide"><div class="big">🐉</div><span>Raikomon animáció hamarosan</span></div>
-          <div class="anim-slide"><div class="big">✨</div><span>Raikomon animáció hamarosan</span></div>
+          <div class="anim-slide"><img src="assets/raikomon-alapallapot.webp" alt="Raikomon alapállapotban"></div>
+          <div class="anim-slide"><img src="assets/raikomon-munka.webp" alt="Raikomon munka közben" loading="lazy"></div>
+          <div class="anim-slide"><img src="assets/raikomon-alkotas.webp" alt="Raikomon alkotás közben" loading="lazy"></div>
+          <div class="anim-slide"><img src="assets/raikomon-ebredes.webp" alt="Raikomon ébredés közben" loading="lazy"></div>
+          <div class="anim-slide"><img src="assets/raikomon-unneples.webp" alt="Raikomon ünneplés közben" loading="lazy"></div>
         </div>
       </section>
 
