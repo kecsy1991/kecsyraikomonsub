@@ -317,6 +317,109 @@
     .info ul { padding-left: 1.2rem; margin-top: 0.4rem; }
     .info strong { color: var(--text); }
 
+    .layout {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 1.5rem;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 1.2rem;
+      align-items: start;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 1.2rem;
+      display: grid;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .side-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.1rem;
+    }
+
+    .side-box h2 { font-size: 1.1rem; margin-bottom: 0.7rem; }
+
+    .anim-stage {
+      position: relative;
+      height: 240px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: radial-gradient(300px 200px at 50% 30%, #2a2110, #101016 70%);
+      border: 1px solid var(--border);
+    }
+
+    .anim-slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: animCycle 12s infinite;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .anim-slide .big { font-size: 4rem; line-height: 1; }
+    .anim-slide span { color: var(--muted); font-size: 0.9rem; }
+    .anim-slide:nth-child(2) { animation-delay: 4s; }
+    .anim-slide:nth-child(3) { animation-delay: 8s; }
+
+    @keyframes animCycle {
+      0% { opacity: 0; transform: scale(0.97); }
+      6% { opacity: 1; transform: scale(1); }
+      30% { opacity: 1; }
+      38%, 100% { opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-slide { animation: none; }
+      .anim-slide:first-child { opacity: 1; }
+    }
+
+    .wall { display: grid; gap: 0.8rem; max-height: 420px; overflow-y: auto; padding-right: 0.2rem; }
+
+    .bubble {
+      background: #101016;
+      border: 1px solid var(--border);
+      border-radius: 12px 12px 12px 4px;
+      padding: 0.75rem 0.9rem;
+    }
+
+    .bubble p { color: var(--text); font-size: 0.92rem; }
+    .bubble .sign { color: var(--accent-hover); font-size: 0.85rem; font-weight: 700; margin-top: 0.45rem; text-align: right; }
+    .bubble .when { color: var(--muted); font-size: 0.75rem; text-align: right; }
+
+    .wall-form { display: grid; gap: 0.6rem; margin-top: 1rem; }
+
+    .wall-form textarea, .wall-form input {
+      width: 100%;
+      background: #101016;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.8rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .wall-form textarea { min-height: 84px; resize: vertical; }
+    .wall-form label { font-size: 0.82rem; color: var(--muted); }
+    .wall-note { font-size: 0.8rem; color: var(--muted); text-align: center; }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; order: 2; margin: 0 0 3rem; }
+      .content { order: 1; }
+    }
+
     footer {
       text-align: center;
       padding: 2rem 1rem;
@@ -328,6 +431,35 @@
 </head>
 <body>
 
+  <div class="layout">
+    <aside class="sidebar">
+      <section class="side-box">
+        <h2>Raikomon ⚡</h2>
+        <div class="anim-stage" aria-label="Raikomon animációk helye">
+          <div class="anim-slide"><div class="big">⚡</div><span>Raikomon animáció hamarosan</span></div>
+          <div class="anim-slide"><div class="big">🐉</div><span>Raikomon animáció hamarosan</span></div>
+          <div class="anim-slide"><div class="big">✨</div><span>Raikomon animáció hamarosan</span></div>
+        </div>
+      </section>
+
+      <section class="side-box">
+        <h2>Üzenőfal</h2>
+        <div class="wall" id="wall-list">
+          <p class="wall-note">Üzenetek betöltése...</p>
+        </div>
+        <form class="wall-form" id="wall-form">
+          <label for="wall-msg">Üzeneted</label>
+          <textarea id="wall-msg" maxlength="500" required placeholder="Írd ide az üzeneted..."></textarea>
+          <label for="wall-name">Aláírás (név)</label>
+          <input id="wall-name" maxlength="40" required placeholder="A neved vagy beceneved">
+          <input id="wall-website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+          <button type="submit" class="btn btn-primary" id="wall-submit">Üzenet küldése</button>
+          <p class="wall-note" id="wall-status">Regisztráció nem kell, csak aláírás. Az üzenetek jóváhagyás után jelennek meg.</p>
+        </form>
+      </section>
+    </aside>
+
+    <div class="content">
   <header>
     <div class="bolt" aria-hidden="true">⚡</div>
     <h1>Kecsy és <span class="gold">Raikomon</span> feliratai</h1>
@@ -373,6 +505,9 @@
   <footer>
     <p>Készült a közösségért • Minden felirat saját fordítás • Kecsy és Raikomon ⚡</p>
   </footer>
+
+    </div>
+  </div>
 
   <script>
     // ==========================================
@@ -483,6 +618,116 @@
     }
 
     megjelenit();
+
+    // ==========================================
+    // ÜZENŐFAL – Supabase beállítás
+    // A projekt URL-je és az anon (publikus) kulcs ide kerül.
+    // Az anon kulcs nyilvános, a biztonságot az adatbázis szabályai adják:
+    // látogató csak jóváhagyásra váró üzenetet küldhet, és csak jóváhagyottat láthat.
+    // ==========================================
+    const UZENOFAL = {
+      supabaseUrl: "",
+      supabaseAnonKey: "",
+      tabla: "uzenetek"
+    };
+
+    const wallList = document.getElementById('wall-list');
+    const wallForm = document.getElementById('wall-form');
+    const wallStatus = document.getElementById('wall-status');
+    const wallSubmit = document.getElementById('wall-submit');
+    const wallBetoltesIdeje = Date.now();
+
+    function uzenofalBeallitva() {
+      return Boolean(UZENOFAL.supabaseUrl && UZENOFAL.supabaseAnonKey);
+    }
+
+    function uzenofalFejlec() {
+      return {
+        'apikey': UZENOFAL.supabaseAnonKey,
+        'Authorization': 'Bearer ' + UZENOFAL.supabaseAnonKey,
+        'Content-Type': 'application/json'
+      };
+    }
+
+    function buborek(uzenet) {
+      const doboz = document.createElement('div');
+      doboz.className = 'bubble';
+      const szoveg = document.createElement('p');
+      szoveg.textContent = uzenet.uzenet;
+      const alairas = document.createElement('div');
+      alairas.className = 'sign';
+      alairas.textContent = '— ' + uzenet.nev;
+      const mikor = document.createElement('div');
+      mikor.className = 'when';
+      mikor.textContent = new Date(uzenet.created_at).toLocaleDateString('hu-HU', {
+        year: 'numeric', month: 'long', day: 'numeric'
+      });
+      doboz.append(szoveg, alairas, mikor);
+      return doboz;
+    }
+
+    async function uzenetekBetoltese() {
+      if (!uzenofalBeallitva()) {
+        wallList.innerHTML = '<p class="wall-note">Az üzenőfal hamarosan megnyílik.</p>';
+        wallSubmit.disabled = true;
+        wallSubmit.classList.add('btn-disabled');
+        wallSubmit.textContent = 'Üzenőfal hamarosan';
+        return;
+      }
+      try {
+        const url = UZENOFAL.supabaseUrl + '/rest/v1/' + UZENOFAL.tabla +
+          '?select=nev,uzenet,created_at&approved=eq.true&order=created_at.desc&limit=50';
+        const valasz = await fetch(url, { headers: uzenofalFejlec() });
+        if (!valasz.ok) throw new Error('betoltes');
+        const uzenetek = await valasz.json();
+        wallList.innerHTML = '';
+        if (uzenetek.length === 0) {
+          wallList.innerHTML = '<p class="wall-note">Még nincs üzenet. Légy te az első!</p>';
+          return;
+        }
+        uzenetek.forEach(u => wallList.appendChild(buborek(u)));
+      } catch (e) {
+        wallList.innerHTML = '<p class="wall-note">Az üzenetek most nem tölthetők be. Próbáld később.</p>';
+      }
+    }
+
+    wallForm.addEventListener('submit', async (esemeny) => {
+      esemeny.preventDefault();
+      if (!uzenofalBeallitva()) return;
+
+      const nev = document.getElementById('wall-name').value.trim();
+      const uzenet = document.getElementById('wall-msg').value.trim();
+      const csapda = document.getElementById('wall-website').value;
+
+      if (csapda || Date.now() - wallBetoltesIdeje < 3000) return;
+      if (nev.length < 2 || uzenet.length < 2) {
+        wallStatus.textContent = 'Kérjük, írj üzenetet és aláírást is.';
+        return;
+      }
+      if (/(https?:\/\/|www\.)/i.test(nev + ' ' + uzenet)) {
+        wallStatus.textContent = 'Linket sajnos nem tartalmazhat az üzenet.';
+        return;
+      }
+
+      wallSubmit.disabled = true;
+      wallStatus.textContent = 'Küldés...';
+      try {
+        const valasz = await fetch(UZENOFAL.supabaseUrl + '/rest/v1/' + UZENOFAL.tabla, {
+          method: 'POST',
+          headers: { ...uzenofalFejlec(), 'Prefer': 'return=minimal' },
+          body: JSON.stringify({ nev: nev, uzenet: uzenet })
+        });
+        if (!valasz.ok) throw new Error('kuldes');
+        wallForm.reset();
+        wallStatus.textContent = 'Köszönjük! Az üzeneted jóváhagyás után jelenik meg.';
+      } catch (e) {
+        wallStatus.textContent = 'A küldés nem sikerült. Próbáld újra később.';
+      } finally {
+        wallSubmit.disabled = false;
+      }
+    });
+
+    uzenetekBetoltese();
   </script>
 </body>
 </html>
