@@ -3,16 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Saját Anime Fordítások</title>
+  <title>Kecsy és Raikomon feliratai</title>
+  <meta name="description" content="Saját készítésű magyar feliratok Kecsytől és Raikomontól, az AI partnerétől. Digimon Beatbreak és ARK: The Animated Series.">
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-hover: #0284c7;
-      --done: #22c55e;
+      --bg: #0b0b0f;
+      --card: #17171f;
+      --text: #f3efe4;
+      --muted: #b9b3a4;
+      --accent: #e8b93c;
+      --accent-hover: #f6d67c;
+      --red: #c62f3b;
+      --border: #2c2c3a;
+      --done: #57c785;
       --wip: #f59e0b;
     }
 
@@ -20,7 +23,7 @@
 
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg);
+      background: radial-gradient(900px 420px at 50% -80px, #2a2110 0, var(--bg) 60%);
       color: var(--text);
       line-height: 1.6;
     }
@@ -28,15 +31,23 @@
     header {
       text-align: center;
       padding: 3rem 1rem 2rem;
-      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
-      border-bottom: 1px solid #334155;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bolt {
+      font-size: 2.6rem;
+      line-height: 1;
+      color: var(--accent);
+      text-shadow: 0 0 22px rgba(232, 185, 60, 0.55);
     }
 
     header h1 {
-      font-size: 2.2rem;
+      font-size: clamp(1.9rem, 5vw, 2.6rem);
       letter-spacing: 0.5px;
-      margin-bottom: 0.5rem;
+      margin: 0.6rem 0 0.5rem;
     }
+
+    header h1 .gold { color: var(--accent-hover); }
 
     header p {
       color: var(--muted);
@@ -55,7 +66,7 @@
     .filter-btn {
       background: var(--card);
       color: var(--text);
-      border: 1px solid #334155;
+      border: 1px solid var(--border);
       padding: 0.5rem 1.2rem;
       border-radius: 999px;
       cursor: pointer;
@@ -65,7 +76,7 @@
 
     .filter-btn:hover, .filter-btn.active {
       background: var(--accent);
-      color: #0f172a;
+      color: #1a1405;
       border-color: var(--accent);
       font-weight: 600;
     }
@@ -81,7 +92,7 @@
 
     .card {
       background: var(--card);
-      border: 1px solid #334155;
+      border: 1px solid var(--border);
       border-radius: 14px;
       overflow: hidden;
       display: flex;
@@ -98,7 +109,7 @@
       width: 100%;
       height: 180px;
       object-fit: cover;
-      background: #0b1120;
+      background: #101016;
     }
 
     .card-body {
@@ -149,7 +160,7 @@
     .progress-bar {
       width: 100%;
       height: 8px;
-      background: #0f172a;
+      background: #262633;
       border-radius: 999px;
       overflow: hidden;
     }
@@ -179,32 +190,94 @@
 
     .btn-primary {
       background: var(--accent);
-      color: #0f172a;
+      color: #1a1405;
     }
 
-    .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
 
     .btn-secondary {
-      background: #334155;
+      background: #262633;
       color: var(--text);
     }
 
-    .btn-secondary:hover { background: #475569; }
+    .btn-secondary:hover { background: #333344; }
+
+    .btn-disabled {
+      background: #262633;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      cursor: not-allowed;
+      font-family: inherit;
+    }
+
+    .card-cover {
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      font-weight: 800;
+      font-size: 1.5rem;
+      letter-spacing: 0.5px;
+      color: #fff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+    }
+
+    .card-cover.beatbreak { background: linear-gradient(135deg, #3a2a05, #8a6410 55%, var(--red)); }
+    .card-cover.ark { background: linear-gradient(135deg, #06222b, #0d4a5c 55%, #7a4a12); }
+    .card-cover small { display: block; font-size: 0.95rem; font-weight: 600; letter-spacing: 2px; }
+
+    .meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--muted);
+      padding: 2.5rem 1rem;
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+    }
+
+    .info-wrap {
+      max-width: 1100px;
+      margin: 0 auto 3rem;
+      padding: 0 1.2rem;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .info {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+
+    .info h2 { font-size: 1.25rem; margin-bottom: 0.6rem; }
+    .info p, .info li { color: var(--muted); font-size: 0.95rem; }
+    .info ul { padding-left: 1.2rem; margin-top: 0.4rem; }
+    .info strong { color: var(--text); }
 
     footer {
       text-align: center;
       padding: 2rem 1rem;
       color: var(--muted);
       font-size: 0.85rem;
-      border-top: 1px solid #1e293b;
+      border-top: 1px solid var(--border);
     }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>Magyar Anime Fordítások</h1>
-    <p>Saját készítésű magyar feliratok, szeretettel és odafigyeléssel fordítva.</p>
+    <div class="bolt" aria-hidden="true">⚡</div>
+    <h1>Kecsy és <span class="gold">Raikomon</span> feliratai</h1>
+    <p>Saját készítésű magyar feliratok olyan sorozatokhoz, amelyekhez nem érhető el hivatalos magyar fordítás. A feliratok letölthetők, az online videós nézés később érkezik.</p>
   </header>
 
   <div class="filters">
@@ -215,8 +288,36 @@
 
   <main class="container" id="anime-lista"></main>
 
+  <div class="info-wrap">
+    <section class="info">
+      <h2>Rólunk</h2>
+      <p>A feliratokat Kecsy és Raikomon, az AI partnere készíti. Minden sorozathoz kontextus- és terminológiafájl készül, a fordítás próbaepizóddal indul, majd jóváhagyott csomagokban, részenként ellenőrizve halad.</p>
+      <p>Minden kész felirat elején szerepel a kredit: „Készítette: Kecsy és Raikomon, az AI partnere”.</p>
+    </section>
+
+    <section class="info">
+      <h2>Hibajelzés</h2>
+      <p>Ha hibát találsz egy feliratban, kérjük, add meg:</p>
+      <ul>
+        <li>a sorozat címét;</li>
+        <li>a rész számát;</li>
+        <li>az időbélyeget, például 12:34;</li>
+        <li>röviden azt, hogy mi a hiba, vagy mit hallasz másképp.</li>
+      </ul>
+      <!-- Ide kerülhet később az elérhetőség (pl. e-mail vagy közösségi oldal linkje). -->
+    </section>
+
+    <section class="info">
+      <h2>Frissítések</h2>
+      <ul>
+        <li><strong>2026. december 16.</strong> – Elkészült a fordítói weboldal, felkerült az ARK: The Animated Series 6 részének felirata.</li>
+        <li><strong>2026. december 15.</strong> – A Digimon Beatbreak mind a 49 részének magyar felirata elkészült.</li>
+      </ul>
+    </section>
+  </div>
+
   <footer>
-    <p>Készült a közösségért • Minden felirat saját fordítás.</p>
+    <p>Készült a közösségért • Minden felirat saját fordítás • Kecsy és Raikomon ⚡</p>
   </footer>
 
   <script>
@@ -225,24 +326,32 @@
     // ==========================================
     const projektek = [
       {
-        cim: "Példa Anime 1",
-        leiras: "Egy rövid, kedvcsináló leírás a sorozatról és a fordításról.",
-        kep: "https://placehold.co/600x340/1e293b/38bdf8?text=Borítókép+1",
-        statusz: "folyamatban", // "folyamatban" vagy "befejezett"
-        keszReszek: 4,
-        osszesResz: 12,
-        feliratLink: "#", // Pl. Google Drive mappa vagy "feliratok/anime1.zip"
-        videoLink: "#"    // Opcionális: Pixeldrain / MEGA link (ha nem kell, hagyd üresen: "")
+        cim: "Digimon Beatbreak",
+        leiras: "A teljes sorozat magyar felirata elkészült, egységes terminológiával. A Glowing Dawn és a Tactics neve eredeti formában maradt.",
+        borito: "DIGIMON<br>BEATBREAK",
+        boritoOsztaly: "beatbreak",
+        statusz: "befejezett", // "folyamatban" vagy "befejezett"
+        keszReszek: 49,
+        osszesResz: 49,
+        formatum: ".ass magyar felirat",
+        frissitve: "2026. december 15.",
+        feliratLink: "downloads/Digimon_Beatbreak_01-49_magyar_felirat.zip",
+        forrasLink: "", // Az eredeti videó forráslinkje; amíg üres, a gomb „hamarosan” állapotú
+        videoLink: "" // Később ide kerül a Videa-link; amíg üres, a gomb „fejlesztés alatt” állapotú
       },
       {
-        cim: "Példa Anime 2",
-        leiras: "Teljesen lefordított és lektorált évad, magyar felirattal.",
-        kep: "https://placehold.co/600x340/1e293b/22c55e?text=Borítókép+2",
+        cim: "ARK: The Animated Series",
+        leiras: "Mind a hat rész magyar felirata elkészült, a sorozat saját terminológiáját követve, egységes névalakokkal és megszólításokkal.",
+        borito: "ARK<small>THE ANIMATED SERIES</small>",
+        boritoOsztaly: "ark",
         statusz: "befejezett",
-        keszReszek: 12,
-        osszesResz: 12,
-        feliratLink: "#",
-        videoLink: ""
+        keszReszek: 6,
+        osszesResz: 6,
+        formatum: ".ass magyar felirat",
+        frissitve: "2026. december 16.",
+        feliratLink: "downloads/ARK_The_Animated_Series_S01E01-E06_magyar_felirat.zip",
+        forrasLink: "", // Az eredeti videó forráslinkje; amíg üres, a gomb „hamarosan” állapotú
+        videoLink: "" // Később ide kerül a Videa-link; amíg üres, a gomb „fejlesztés alatt” állapotú
       }
     ];
 
@@ -254,22 +363,24 @@
         ? projektek
         : projektek.filter(p => p.statusz === szuro);
 
+      if (szurt.length === 0) {
+        lista.innerHTML = '<div class="empty">Jelenleg nincs ilyen állapotú projekt. Nézz vissza később, vagy válassz másik szűrőt. ⚡</div>';
+        return;
+      }
+
       szurt.forEach(anime => {
         const szazalek = Math.round((anime.keszReszek / anime.osszesResz) * 100);
         const cimkeSzoveg = anime.statusz === 'befejezett' ? 'Befejezett' : 'Folyamatban';
         const cimkeOsztaly = anime.statusz === 'befejezett' ? 'done' : 'wip';
 
-        const videoGomb = anime.videoLink
-          ? `<a href="${anime.videoLink}" target="_blank" class="btn btn-secondary">Videó / Felhő</a>`
-          : '';
-
         lista.innerHTML += `
           <article class="card">
-            <img src="${anime.kep}" alt="${anime.cim}" class="card-img">
+            <div class="card-cover ${anime.boritoOsztaly}" aria-hidden="true">${anime.borito}</div>
             <div class="card-body">
               <span class="badge ${cimkeOsztaly}">${cimkeSzoveg}</span>
               <h2>${anime.cim}</h2>
               <p>${anime.leiras}</p>
+              <div class="meta">Formátum: ${anime.formatum} · Frissítve: ${anime.frissitve}</div>
               <div class="progress-wrap">
                 <div class="progress-label">
                   <span>Haladás</span>
@@ -280,8 +391,13 @@
                 </div>
               </div>
               <div class="actions">
-                <a href="${anime.feliratLink}" target="_blank" class="btn btn-primary">Felirat letöltése</a>
-                ${videoGomb}
+                <a href="${anime.feliratLink}" download class="btn btn-primary">Feliratok letöltése (ZIP)</a>
+                ${anime.forrasLink
+                  ? `<a href="${anime.forrasLink}" target="_blank" rel="noopener" class="btn btn-secondary">Eredeti videó forrása</a>`
+                  : '<button type="button" class="btn btn-disabled" disabled title="Az eredeti videó forráslinkje később érkezik">Eredeti videó – hamarosan</button>'}
+                ${anime.videoLink
+                  ? `<a href="${anime.videoLink}" target="_blank" rel="noopener" class="btn btn-secondary">Online videó</a>`
+                  : '<button type="button" class="btn btn-disabled" disabled title="Az online videós nézés később érkezik">Online videó – fejlesztés alatt</button>'}
               </div>
             </div>
           </article>
