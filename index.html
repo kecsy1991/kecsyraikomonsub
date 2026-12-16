@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saját Anime Fordítások</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --done: #22c55e;
+      --wip: #f59e0b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      text-align: center;
+      padding: 3rem 1rem 2rem;
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      border-bottom: 1px solid #334155;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin: 2rem 1rem 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid #334155;
+      padding: 0.5rem 1.2rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto 4rem;
+      padding: 0 1.2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid #334155;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      background: #0b1120;
+    }
+
+    .card-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.6rem;
+      align-self: flex-start;
+    }
+
+    .badge.wip { background: rgba(245, 158, 11, 0.15); color: var(--wip); }
+    .badge.done { background: rgba(34, 197, 94, 0.15); color: var(--done); }
+
+    .card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      flex: 1;
+    }
+
+    .progress-wrap {
+      margin-bottom: 1.2rem;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      padding: 0.6rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+
+    .btn-secondary {
+      background: #334155;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover { background: #475569; }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid #1e293b;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Magyar Anime Fordítások</h1>
+    <p>Saját készítésű magyar feliratok, szeretettel és odafigyeléssel fordítva.</p>
+  </header>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="szures('mind', this)">Összes</button>
+    <button class="filter-btn" onclick="szures('folyamatban', this)">Folyamatban</button>
+    <button class="filter-btn" onclick="szures('befejezett', this)">Befejezett</button>
+  </div>
+
+  <main class="container" id="anime-lista"></main>
+
+  <footer>
+    <p>Készült a közösségért • Minden felirat saját fordítás.</p>
+  </footer>
+
+  <script>
+    // ==========================================
+    // ITT TUDOD HOZZÁADNI VAGY MÓDOSÍTANI AZ ANIMÉKET
+    // ==========================================
+    const projektek = [
+      {
+        cim: "Példa Anime 1",
+        leiras: "Egy rövid, kedvcsináló leírás a sorozatról és a fordításról.",
+        kep: "https://placehold.co/600x340/1e293b/38bdf8?text=Borítókép+1",
+        statusz: "folyamatban", // "folyamatban" vagy "befejezett"
+        keszReszek: 4,
+        osszesResz: 12,
+        feliratLink: "#", // Pl. Google Drive mappa vagy "feliratok/anime1.zip"
+        videoLink: "#"    // Opcionális: Pixeldrain / MEGA link (ha nem kell, hagyd üresen: "")
+      },
+      {
+        cim: "Példa Anime 2",
+        leiras: "Teljesen lefordított és lektorált évad, magyar felirattal.",
+        kep: "https://placehold.co/600x340/1e293b/22c55e?text=Borítókép+2",
+        statusz: "befejezett",
+        keszReszek: 12,
+        osszesResz: 12,
+        feliratLink: "#",
+        videoLink: ""
+      }
+    ];
+
+    function megjelenit(szuro = 'mind') {
+      const lista = document.getElementById('anime-lista');
+      lista.innerHTML = '';
+
+      const szurt = szuro === 'mind'
+        ? projektek
+        : projektek.filter(p => p.statusz === szuro);
+
+      szurt.forEach(anime => {
+        const szazalek = Math.round((anime.keszReszek / anime.osszesResz) * 100);
+        const cimkeSzoveg = anime.statusz === 'befejezett' ? 'Befejezett' : 'Folyamatban';
+        const cimkeOsztaly = anime.statusz === 'befejezett' ? 'done' : 'wip';
+
+        const videoGomb = anime.videoLink
+          ? `<a href="${anime.videoLink}" target="_blank" class="btn btn-secondary">Videó / Felhő</a>`
+          : '';
+
+        lista.innerHTML += `
+          <article class="card">
+            <img src="${anime.kep}" alt="${anime.cim}" class="card-img">
+            <div class="card-body">
+              <span class="badge ${cimkeOsztaly}">${cimkeSzoveg}</span>
+              <h2>${anime.cim}</h2>
+              <p>${anime.leiras}</p>
+              <div class="progress-wrap">
+                <div class="progress-label">
+                  <span>Haladás</span>
+                  <span>${anime.keszReszek} / ${anime.osszesResz} rész (${szazalek}%)</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: ${szazalek}%"></div>
+                </div>
+              </div>
+              <div class="actions">
+                <a href="${anime.feliratLink}" target="_blank" class="btn btn-primary">Felirat letöltése</a>
+                ${videoGomb}
+              </div>
+            </div>
+          </article>
+        `;
+      });
+    }
+
+    function szures(kategoria, gomb) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      gomb.classList.add('active');
+      megjelenit(kategoria);
+    }
+
+    megjelenit();
+  </script>
+</body>
+</html>
